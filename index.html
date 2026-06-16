@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Kiddo 💙</title>
+  <meta name="description"
+    content="A magical birthday experience made with love, just for Kiddo. From Oldy, with everything. 💙" />
+
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- COUNTDOWN OVERLAY                             -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="birthday-countdown-overlay" class="countdown-overlay">
+    <div class="countdown-card">
+      <div class="countdown-badge">Locked Until June 19 🔒</div>
+      <h1 class="countdown-title">you're always great kidddooo ,<br>advance happy birthdayy 💙</h1>
+      <p class="countdown-hint">✨ tap the title to see the easter egg ✨</p>
+      <p class="countdown-desc">A special magical space is being prepared for you. It unlocks in:</p>
+
+      <div class="countdown-timer">
+        <div class="timer-box">
+          <span id="countdown-days" class="timer-val">00</span>
+          <span class="timer-unit">Days</span>
+        </div>
+        <div class="timer-box">
+          <span id="countdown-hours" class="timer-val">00</span>
+          <span class="timer-unit">Hours</span>
+        </div>
+        <div class="timer-box">
+          <span id="countdown-minutes" class="timer-val">00</span>
+          <span class="timer-unit">Mins</span>
+        </div>
+        <div class="timer-box">
+          <span id="countdown-seconds" class="timer-val">00</span>
+          <span class="timer-unit">Secs</span>
+        </div>
+      </div>
+
+      <p class="countdown-note">Tap anywhere to spread some love in the meantime. 💙</p>
+    </div>
+  </div>
+
+  <!-- Background Ambient Particles (Pure CSS Floating effect) -->
+  <div class="ambient-particles" id="ambient-particles">
+    <span class="ambient-particle" style="top: 15%; left: 8%; animation-delay: 0s;">🌊</span>
+    <span class="ambient-particle" style="top: 45%; left: 88%; animation-delay: 2s;">💙</span>
+    <span class="ambient-particle" style="top: 75%; left: 15%; animation-delay: 4s;">✨</span>
+    <span class="ambient-particle" style="top: 25%; left: 75%; animation-delay: 1s;">🐚</span>
+    <span class="ambient-particle" style="top: 85%; left: 60%; animation-delay: 3s;">🐬</span>
+    <span class="ambient-particle" style="top: 60%; left: 45%; animation-delay: 5s;">⭐</span>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <nav class="nav-bar" aria-label="Main navigation">
+      <button class="nav-tab active" data-tab="home" aria-label="Home page">🌊 Home</button>
+      <button class="nav-tab" data-tab="story" aria-label="Our Story">💌 Our Story</button>
+      <button class="nav-tab" data-tab="gallery" aria-label="Photo Gallery">📸 Gallery</button>
+      <button class="nav-tab" data-tab="fun" aria-label="Fun zone">🎮 Fun</button>
+      <button class="nav-tab" data-tab="vault" aria-label="Memory vault">✨ Vault</button>
+      <button class="nav-tab" data-tab="wishes" aria-label="Final wishes">🌙 Wishes</button>
+    </nav>
+  </header>
+
+  <!-- Main Content Space -->
+  <main id="main-content">
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- SECTION: HOME                                 -->
+    <!-- ══════════════════════════════════════════════ -->
+    <section class="section-page active" id="page-home">
+      <div class="welcome-hero">
+        <div class="welcome-info">
+          <span class="tag-badge">For Kiddo 💙</span>
+          <h1 class="title-primary">Happy Birthday,<br>Kiddo!</h1>
+          <p class="welcome-desc">A professional and cute birthday space made with love. From Oldy, with everything. 💙
+          </p>
+          <div class="welcome-btn-group">
+            <button class="welcome-cta" id="cta-start-story">Read Our Story 💌</button>
+            <button class="welcome-cta welcome-cta-secondary" id="cta-open-apology">Open My Letter 💙</button>
+          </div>
+        </div>
+        <div class="collage-container" id="welcome-collage">
+          <!-- Dynamically filled with cute polaroids in app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- SECTION: STORY & LETTERS                       -->
+    <!-- ══════════════════════════════════════════════ -->
+    <section class="section-page" id="page-story">
+      <h2 class="title-secondary">How We Met 💌</h2>
+      <p class="subtitle">A brief collection of chapters that started everything. Click a card to read the memory!</p>
+
+      <!-- Memories Cards Grid -->
+      <div class="story-grid" id="story-grid"></div>
+
+      <!-- Letters in a Bottle Section -->
+      <div class="letters-section-title">
+        <span>📬</span> Letters From The Heart
+      </div>
+      <p class="subtitle" style="margin-bottom: 24px;">Written words floating in the ocean of time. Click an envelope to
+        open.</p>
+      <div class="letters-grid" id="letters-grid"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- SECTION: PHOTO GALLERY                        -->
+    <!-- ══════════════════════════════════════════════ -->
+    <section class="section-page" id="page-gallery">
+      <h2 class="title-secondary">Your Photo Gallery 📸</h2>
+      <p class="subtitle">A lovely canvas of your best captured moments. Click a polaroid to enlarge it!</p>
+
+      <!-- 3D Cylinder Carousel Showcase -->
+      <div class="carousel-container-3d">
+        <div class="carousel-3d" id="carousel-grid-3d"></div>
+        <button class="carousel-control-btn btn-prev" id="btn-carousel-prev" aria-label="Previous photo">◀</button>
+        <button class="carousel-control-btn btn-next" id="btn-carousel-next" aria-label="Next photo">▶</button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- SECTION: FUN ZONE                             -->
+    <!-- ══════════════════════════════════════════════ -->
+    <section class="section-page" id="page-fun">
+      <div class="fun-container">
+
+        <!-- Memory Game Widget -->
+        <div class="widget-box">
+          <h3 class="widget-title">🃏 Memory Match Game</h3>
+          <p class="widget-desc">A cute mini-game to test your memory, Kiddo! Find all matching emoji pairs.</p>
+          <div class="game-stats">
+            <span>Moves: <span id="game-moves">0</span></span>
+            <span>Matches: <span id="game-matches">0</span> / 8</span>
+          </div>
+          <div class="match-grid-container" id="game-grid">
+            <!-- Shuffled cards injected by app.js -->
+          </div>
+        </div>
+
+        <!-- AI Chat Log Widget -->
+        <div class="chat-widget">
+          <div class="chat-header">
+            <div class="chat-avatar-group">
+              <div class="chat-avatar chat-avatar-kiddo">🧁</div>
+              <div class="chat-avatar chat-avatar-ai">🤖</div>
+            </div>
+            <div class="chat-title-info">
+              <h4>Kiddo vs The AI</h4>
+              <p>● Connected & Logged</p>
+            </div>
+          </div>
+          <div class="chat-body-scroller" id="chat-scroller">
+            <!-- Bubbles injected sequentially by app.js -->
+          </div>
+          <div class="chat-footer">
+            <button class="chat-replay-btn" id="btn-replay-chat">↺ Replay Log</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- SECTION: MEMORY VAULT                         -->
+    <!-- ══════════════════════════════════════════════ -->
+    <section class="section-page" id="page-vault">
+      <h2 class="title-secondary">The Memory Vault ✨</h2>
+      <p class="subtitle">Click the treasure chest below to unlock the vault and read a special final letter.</p>
+
+      <div class="vault-content">
+        <!-- Interactive Chest -->
+        <div class="chest-interaction" id="chest-interact">
+          <div class="chest-box" id="chest-box">
+            <div class="lid"></div>
+            <div class="base"></div>
+            <div class="glow"></div>
+          </div>
+        </div>
+        <div class="vault-hint" id="chest-hint">Click the chest to open! 🔐</div>
+
+        <!-- Vault items (revealed after chest clicks) -->
+        <div class="vault-items-grid-wrapper" id="vault-items-wrapper">
+          <div class="vault-items-cards" id="vault-items-grid"></div>
+          <div style="text-align: center;">
+            <button class="vault-letter-trigger-btn" id="vault-letter-btn">Open The Final Letter 💙</button>
+          </div>
+        </div>
+
+        <!-- Easter Egg Dropdown Drawer -->
+        <div class="easter-drawer">
+          <div class="drawer-header" id="drawer-header">
+            <span>🌟 Secret Jokes & Tidbits</span>
+            <span id="drawer-arrow">▼</span>
+          </div>
+          <div class="drawer-content" id="drawer-content">
+            <h4 style="font-size: 14px; margin-bottom: 12px; color: var(--text-muted);">Jokes (Tap a joke to reveal the
+              punchline):</h4>
+            <div id="jokes-container"></div>
+            <h4 style="font-size: 14px; margin: 20px 0 12px; color: var(--text-muted);">Secret Messages:</h4>
+            <div id="secrets-container"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- FULLSCREEN PAGE OVERLAY: WISHES                -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="wishes-page-wrapper" id="page-wishes" role="region" aria-label="Birthday Wishes">
+    <button class="wishes-back-btn" id="btn-close-wishes">✕ Back</button>
+    <div class="wishes-moon"></div>
+    <div class="text-lines-stage" id="wish-lines-stage">
+      <!-- Injected line by line by app.js -->
+    </div>
+    <div class="blooming-row" id="wish-blooming-row">
+      <!-- Growing flowers injected by app.js -->
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- MODAL: LETTER VIEWER                          -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-letter" role="dialog" aria-modal="true">
+    <div class="modal-container">
+      <button class="modal-close-btn" aria-label="Close modal">✕</button>
+      <h3 class="modal-title" id="modal-letter-title">Letter Title</h3>
+      <div class="letter-scroll-paper" id="modal-letter-body">
+        Letter content...
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- MODAL: PHOTO LIGHTBOX                         -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-lightbox" role="dialog" aria-modal="true">
+    <div class="modal-container lightbox-container">
+      <button class="modal-close-btn" aria-label="Close image">✕</button>
+      <img src="" class="lightbox-img" id="lightbox-img" alt="Lightbox Preview" />
+      <div class="lightbox-caption" id="lightbox-caption">Caption text...</div>
+    </div>
+  </div>
+
+  <!-- Config Data and Core Logic Scripts -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
